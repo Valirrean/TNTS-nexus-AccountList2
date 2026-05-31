@@ -1,0 +1,745 @@
+/* CSS VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap');
+:root {
+    --primary: #841b1e;
+    --grad-left: #941414;
+    --grad-mid: #693030;
+    --grad-right: #cb2525;
+    --trans-primary: rgba(132, 27, 30, 0.5); 
+    --bg-gray: #e6e8ea;
+    --border-color: #841b1e;
+}
+
+/* GLOBAL STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Canva Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background-color: var(--bg-gray);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* HEADER */
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.header-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header-title h1 {
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+.header-title p {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.icon-profile {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: white;
+    color: var(--primary); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+/* LAYOUT */
+.layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background-color: white;
+    padding: 25px 0;
+    border-right: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-section {
+    padding: 0 20px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+.sidebar-title {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+}
+.sidebar-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.sidebar-list li {
+    padding: 8px 0;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+.sidebar-list li:hover span {
+    text-decoration: underline;
+}
+.sidebar-list li.active span {
+    font-weight: bold;
+}
+
+.sidebar-icon-svg {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.sidebar-icon-svg svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* PAGE HEADER */
+.page-header {
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.page-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.page-title-row h2 {
+    font-family: 'Merriweather', serif;
+    /* Leaving out font-weight modifications lets it naturally keep its current heading thickness */
+}.page-title-row h2 {
+    font-size: 32px;
+}
+.page-subtitle {
+    margin-left: 55px;
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+.icon-doc {
+    width: 40px;
+    height: 40px;
+    color: var(--primary);
+}
+
+/* UTILITY: Hide Views */
+.hidden {
+    display: none !important;
+}
+
+/* VIEW 1: SELECTION CARDS */
+.manage-title {
+    text-align: center;
+    color: #333;
+    font-size: 28px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+.cards-container {
+    display: flex !important;
+    flex-direction: row !important;   /* Forces horizontal row instead of stacking */
+    justify-content: center !important; /* Centers the pair of cards on the screen */
+    align-items: stretch !important;    /* Keeps both cards the exact same height */
+    gap: 40px !important;               /* Clean, uniform space between the two cards */
+    width: 100% !important;
+    margin-top: 30px;
+}
+.cards-container .card h3 {
+    font-family: 'Merriweather', serif;
+    color: #F2A900 !important; /* Forces the text color to the new gold color */
+}
+.card {
+    flex: 0 1 280px;                    /* Prevents cards from ballooning to full-width */
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-5px);        /* Subtle lift animation on hover */
+}
+.card img {
+    width: 180px;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+.card h3 {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+/* COMMON CONTAINER FOR LIST & PROFILE */
+.white-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border: 1px solid #ccc;
+}
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.container-header h3 {
+    color: var(--primary);
+    font-size: 20px;
+}
+.btn-back {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 5px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-back:hover {
+    text-decoration: underline;
+}
+
+/* VIEW 2: ACCOUNT LIST */
+.search-bar-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.search-bar-row input, .search-bar-row select {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 5px 15px;
+    outline: none;
+}
+.search-bar-row select {
+    margin-left: auto;
+    font-weight: bold;
+}
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.list-container::-webkit-scrollbar { width: 10px; }
+.list-container::-webkit-scrollbar-thumb { background: black; border-radius: 5px; }
+
+.list-item {
+    background: linear-gradient(90deg, var(--grad-left) 0%, var(--grad-mid) 50%, var(--grad-right) 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+.list-item:hover .item-text {
+    text-decoration: underline;
+}
+.list-item-left .name {
+    font-size: 20px;
+    font-weight: bold;
+}
+.list-item-left .lrn, .list-item-left .dept {
+    font-size: 14px;
+    opacity: 0.9;
+}
+.list-item-right {
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* VIEW 3: PROFILE INFO */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.profile-card {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.profile-card .icon-profile {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--primary); 
+}
+
+.profile-info-text {
+    color: var(--primary);
+    line-height: 1.4;
+}
+.profile-info-text h4 { font-size: 22px; }
+
+.settings-card {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.settings-card h4 { color: var(--primary); margin-bottom: 5px;}
+
+.settings-btn-wrapper {
+    width: 100%;
+    text-align: center;
+}
+
+.settings-card button {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: 2px solid var(--primary);
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.settings-card button:hover {
+    text-decoration: underline;
+}
+
+.settings-card button.cooldown-active {
+    background-color: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    cursor: not-allowed;
+}
+.settings-card button.cooldown-active:hover {
+    text-decoration: none;
+}
+
+.cooldown-text {
+    display: block;
+    font-size: 11px;
+    color: var(--primary);
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+.info-section {
+    margin-bottom: 20px;
+}
+.info-header {
+    background-color: var(--trans-primary);
+    color: white;
+    padding: 5px 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 0 10px;
+}
+.info-block strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* AUDIT LOG ALIGNMENT STYLES */
+.audit-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 5px 10px;
+    font-weight: bold;
+    background-color: #f0f2f4;
+}
+.audit-data {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    align-items: center;
+}
+
+/* Direct Symmetrical Text Alignments */
+.audit-grid div:nth-child(1), .audit-data div:nth-child(1) { text-align: left; }
+.audit-grid div:nth-child(2), .audit-data div:nth-child(2) { text-align: center; }
+.audit-grid div:nth-child(3), .audit-data div:nth-child(3) { text-align: center; }
+
+/* Fix to preserve grid layouts for responsive audit log rows */
+.role-student .audit-data.show-student,
+.role-teacher .audit-data.show-teacher {
+    display: grid !important;
+}
+
+/* BLANK VIEW FOR DUMMY BUTTONS */
+.blank-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    color: rgba(128, 128, 128, 0);
+    font-style: italic;
+}
+
+/* MODAL OVERLAY AND CORE BOX DESIGNS */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-box {
+    background-color: white;
+    border: 3px solid var(--primary);
+    border-radius: 10px;
+    width: 450px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-box.modal-wide {
+    width: 820px;
+    text-align: left;
+}
+
+.modal-box h3 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid black; /* Changed from faint grey to a crisp, solid black line */
+    padding-bottom: 10px;
+}
+.modal-box p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* FORM GRID LAYOUT */
+.modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.modal-form-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.modal-form-block strong {
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+}
+.modal-form-block input, .modal-form-block select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 2px solid black;
+    border-radius: 0px; 
+    font-size: 15px;
+    outline: none;
+}
+
+.section-disabled {
+    background-color: #555555 !important;
+    color: black !important; /* Changed from transparent #88888800 to solid black */
+    cursor: not-allowed;
+}
+.section-enabled {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    cursor: default;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 10px;
+}
+.modal-actions button {
+    padding: 8px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-modal-save, .btn-modal-confirm {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+.btn-modal-cancel {
+    background-color: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+/* --- TARGET ONLY THE CONFIRMATION MODAL BOXES --- */
+.modal-box.modal-confirm-type {
+    background-color: #ffffff;
+    border-radius: 24px !important; /* Smooth pill card look */
+    padding: 35px 45px !important;
+    max-width: 520px !important;    /* Keeps it narrow and compact */
+    width: 90% !important;
+    text-align: center !important;  /* Centers all internal paragraphs */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Typography unique to the confirmation modals */
+.modal-confirm-type h3.modal-title {
+    font-family: 'Merriweather', serif !important;
+    font-weight: bold !important;
+    font-size: 34px !important;
+    color: #7a1c1c !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.modal-confirm-type p {
+    color: #8f4f4f !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    margin: 12px 0 !important;
+}
+
+/* --- ACTIONS CONTAINER (Centered Layout) --- */
+.modal-confirm-type .modal-actions {
+    display: flex !important;
+    justify-content: center !important; /* Forces horizontal centering */
+    align-items: center !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 30px 0 0 0 !important; 
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* --- BUTTONS (Pill-shaped & Identical Sizes) --- */
+.modal-confirm-type .modal-actions button {
+    width: 170px !important;
+    padding: 12px 0 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    border-radius: 30px !important; /* Makes them pill buttons */
+    cursor: pointer;
+    margin: 0 !important; /* Wipes out any edit-modal block/left margins */
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease;
+}
+
+/* Colors for confirmation buttons */
+.modal-confirm-type .btn-modal-cancel {
+    background-color: transparent !important;
+    border: 3px solid #7a1c1c !important;
+    color: #7a1c1c !important;
+}
+.modal-confirm-type .btn-modal-cancel:hover {
+    background-color: rgba(122, 28, 28, 0.05) !important;
+}
+
+.modal-confirm-type .btn-modal-confirm {
+    background-color: #7a1c1c !important;
+    border: 3px solid #7a1c1c !important;
+    color: #ffffff !important;
+}
+.modal-confirm-type .btn-modal-confirm:hover {
+    background-color: #631414 !important;
+    border-color: #631414 !important;
+}
+/* Ensure the row acts as a flexbox container for the bars and dropdown */
+.search-bar-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* The magic wrapper that lets us position things inside the oval */
+.search-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 240px;
+}
+
+/* Styling your oval input fields */
+.search-input {
+    width: 100%;
+    padding: 8px 40px 8px 15px; 
+    border: 2px solid #000000;
+    border-radius: 25px; 
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Flat SVG container layout adjustments */
+.search-icon-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-icon-btn svg {
+    transition: transform 0.1s ease;
+}
+
+.search-icon-btn:active svg {
+    transform: scale(0.85);
+}
+/* Safe override to prevent card illustrations from being cropped */
+.card img {
+    object-fit: contain !important;
+}
+/* Rectangular box effect for the selected sidebar item */
+.sidebar-list li.active {
+    background-color: rgba(242, 169, 0, 0.32) !important;
+    border-radius: 6px;
+    padding: 8px 12px !important;
+    margin: 0 -12px;
+}
+/* Force active list container rows to preserve their flex layout */
+.role-student .list-item.show-student,
+.role-teacher .list-item.show-teacher {
+    display: flex !important;
+}
+/* CONDITIONAL ROLE DISPLAY STYLES VIA PARENT CLASSES */
+.show-student, .show-teacher { display: none !important; }
+.role-student .show-student { display: flex !important; }
+.role-student div.show-student { display: block !important; }
+.role-student grid.show-student { display: grid !important; }
+
+.role-teacher .show-teacher { display: flex !important; }
+.role-teacher div.show-teacher { display: block !important; }
+.role-teacher grid.show-teacher { display: grid !important; }
+
+/* Forces the profile text details next to the icon to stack from top to bottom */
+.role-student .profile-info-text div.show-student,
+.role-teacher .profile-info-text div.show-teacher {
+    display: flex !important;
+    flex-direction: column !important; /* Stacks name, LRN, and email vertically */
+    gap: 4px !important;               /* Clean, tight spacing between each line */
+    align-items: flex-start !important; /* Neatly aligns all text lines to the left */
+}
+
+/* Keeps a nice little breathing room under the main Name heading */
+.profile-info-text h4 {
+    margin-bottom: 6px !important;
+}
+
+/* RESTORE THE HORIZONTAL GRID DISPLAY FOR LOWER FULL-INFO SECTIONS */
+.role-student div.info-grid.show-student,
+.role-teacher div.info-grid.show-teacher {
+    display: grid !important;
+}
+/* 1. LOCK CONTAINER HEIGHTS AND TRACK ALL INNER SCROLLS UNIFORMLY */
+.white-container {
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
+
+/* Elegant custom scrollbar tracks */
+.white-container::-webkit-scrollbar {
+    width: 6px;
+}
+.white-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.white-container::-webkit-scrollbar-thumb {
+    background-color: #a0a0a0;
+    border-radius: 10px;
+}
+
+/* 2. APPLY THE 2-COLUMN GRID STRICTLY TO THE TOP PROFILE CARD ROW */
+#view-profile .profile-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 25px; /* Clean separation before tables start */
+}
