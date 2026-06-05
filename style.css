@@ -197,10 +197,10 @@ header {
 }
 .cards-container .card h3 {
     font-family: 'Merriweather', serif;
-    color: #F2A900 !important; /* Forces the text color to the new gold color */
+    color: #841b1e !important; 
 }
 .card {
-    flex: 0 1 280px;                    /* Prevents cards from ballooning to full-width */
+    flex: 0 1 280px;                    
     background: #ffffff;
     border-radius: 15px;
     padding: 30px;
@@ -210,7 +210,7 @@ header {
     transition: transform 0.2s ease;
 }
 .card:hover {
-    transform: translateY(-5px);        /* Subtle lift animation on hover */
+    transform: translateY(-5px);        
 }
 .card img {
     width: 180px;
@@ -223,7 +223,7 @@ header {
     font-size: 28px;
 }
 
-/* COMMON CONTAINER FOR LIST & PROFILE */
+
 .white-container {
     background: white;
     padding: 20px;
@@ -256,7 +256,7 @@ header {
     text-decoration: underline;
 }
 
-/* VIEW 2: ACCOUNT LIST */
+
 .search-bar-row {
     display: flex;
     gap: 15px;
