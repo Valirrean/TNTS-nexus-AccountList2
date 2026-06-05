@@ -743,3 +743,7 @@ header {
     align-items: stretch;
     margin-bottom: 25px; /* Clean separation before tables start */
 }
+/* Forces sidebar menu text to strictly stay on a single line */
+.sidebar-list li span {
+    white-space: nowrap !important;
+}
